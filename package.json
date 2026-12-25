@@ -1,0 +1,10 @@
+{
+  "name":"max-never-alone",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=22.13.0"},
+  "scripts":{"dev":"vite","build":"vite build","deploy":"wrangler deploy","preview":"wrangler dev","check":"tsc --noEmit"},
+  "dependencies":{"react":"19.2.6","react-dom":"19.2.6"},
+  "devDependencies":{"@types/react":"19.2.14","@types/react-dom":"19.2.3","@cloudflare/workers-types":"4.20260515.1","typescript":"5.9.3","vite":"8.0.13","wrangler":"4.92.0"}
+}
