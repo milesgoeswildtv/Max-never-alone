@@ -38,6 +38,14 @@ export default function GiftSurprise(){
    <h3>From Us to You</h3>
    <p>Max, your friends have come together to send you a little something for dinner, groceries, and whatever helps make the next few days a little easier.</p>
    <p>There is no obligation, no need to apologize, and no need to pay anyone back. Just accept a little love from the people who care about you.</p>
+   <a className="kroger-gift-card" href="https://www.kroger.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Kroger's website — $25 grocery gift">
+    <span className="kroger-gift-brand">Kroger <span>GIFT CARD</span></span>
+    <span className="kroger-gift-bow" aria-hidden="true">✦</span>
+    <strong>$25</strong>
+    <span className="kroger-gift-message">For a few groceries &amp; a little peace of mind.</span>
+    <span className="kroger-gift-link">Visit Kroger <span aria-hidden="true">↗</span></span>
+   </a>
+   <p className="kroger-delivery">Your actual gift card will arrive separately by text or email. Keep the redemption details private. ♡</p>
    <div className="gift-support">
     <h4>A little extra love</h4>
     <p>If Max chooses to share a Solana (SOL) receiving address, anyone who would like to send additional support can use it. Completely optional.</p>
