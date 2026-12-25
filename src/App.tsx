@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import GiftSurprise from "./GiftSurprise";
 type Signature = {id:number; name:string; message:string; color:string; createdAt:number; updatedAt:number; hasVoice:number};
 const palette = [{id:"rose",hex:"#f4c6cf"},{id:"lavender",hex:"#cbb7ed"},{id:"gold",hex:"#f1d49b"},{id:"mint",hex:"#b8dccb"},{id:"sky",hex:"#b8d4ec"},{id:"peach",hex:"#f3c6a9"}];
 const quotes = [
@@ -31,6 +32,7 @@ export default function Home(){
   }catch{setStatus("Reconnecting…");}finally{refreshing.current=false;}
  }
  useEffect(()=>{
+  try{if(new URLSearchParams(location.hash.slice(1)).has("gift-setup")||sessionStorage.getItem("max-gift-setup"))setOpened(true);}catch{}
   refresh();const t=setInterval(refresh,4000);
   const onFocus=()=>refresh();window.addEventListener("focus",onFocus);
   try{
@@ -118,6 +120,7 @@ export default function Home(){
      <p>You don't owe anyone a brave face. Take it one day, one hour, even one breath at a time. You deserve rest, kindness, and all the love coming your way.</p>
      <p className="promise">We may be miles apart,<br/>but you are never far from our hearts.</p>
      <p className="signoff">Merry Christmas, Max.<br/><em>With so much love,<br/>Your friends ♡</em></p>
+     <GiftSurprise/>
     </div>
     <div className="quotes"><p className="eyebrow">A FEW THINGS TO HOLD ON TO</p>{quotes.map((q,i)=><blockquote key={i}><span aria-hidden="true">{["✦","♡","✧","❋","✦"][i]}</span><p>“{q}”</p></blockquote>)}</div>
    </section>}

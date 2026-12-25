@@ -29,3 +29,7 @@ npm run preview
 ```
 
 The connected API writes to the shared live card. Do not submit test signatures when using the production backend.
+
+## From Us to You
+
+The gift reveal supports one recipient-chosen, public Solana receiving address. A private single-use setup link authorizes the first publication; the public card cannot change it. In native mode, set the secret `GIFT_SETUP_HASH` to the SHA-256 hash of a high-entropy setup token, and apply the gift migration. No wallet connection, payment handling, private keys, or seed phrases are required. Keep the private recipient link private.

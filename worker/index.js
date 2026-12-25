@@ -1,5 +1,6 @@
 import { getSignatures, postSignature } from "./signatures.js";
 import { getVoice } from "./voice.js";
+import { getGift, postGift } from "./gift.js";
 
 const noStore = {"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const bad = (message, status = 503) => Response.json({error:message},{status,headers:noStore});
@@ -31,9 +32,11 @@ export default {
   const url=new URL(request.url);
   const sig=url.pathname==="/api/signatures";
   const voice=url.pathname==="/api/voice";
-  if(sig||voice){
-   if((sig&&!["GET","POST"].includes(request.method))||(voice&&request.method!=="GET"))return bad("Method not allowed.",405);
+  const gift=url.pathname==="/api/gift";
+  if(sig||voice||gift){
+   if(((sig||gift)&&!["GET","POST"].includes(request.method))||(voice&&request.method!=="GET"))return bad("Method not allowed.",405);
    if(env.BACKEND_ORIGIN)return connectedBackend(request,url,env);
+   if(gift)return env.DB?(request.method==="POST"?postGift(request,env):getGift(env)):bad("The gift storage is not configured yet.");
    if(!env.DB||!env.BUCKET)return bad("The card storage is not configured yet.");
    if(sig)return request.method==="POST"?postSignature(request,env):getSignatures(env);
    return getVoice(request,env);
